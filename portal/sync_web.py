@@ -51,6 +51,9 @@ MAPPING = [
     # WebNPI Product Matrix：由 webnpi 的 gen_matrix.py + build.py 產出，
     # 和 SPEC2 一樣走標準 MAPPING → 統一 gate 注入 + 卡片 mtime 注入。
     ("../../webnpi/product_matrix.html",   "webnpi_web/index.html"),
+    # NPI status：由 webnpi 的 build_mp_plan_check.py 產出（Spec + matrix_data.json），
+    # 與 Product Matrix 一樣走標準 MAPPING → gate 注入 + 卡片 mtime 注入。
+    ("../../webnpi/mp_plan_check.html",    "webnpi_web/npi_status.html"),
     ("../../epeats/epeat_dashboard.html",  "epeats_web/index.html"),
     ("../epeats_web/xlsx.full.min.js",     "epeats_web/xlsx.full.min.js"),
     # Spec vs Keypart：改用 kpc2（精簡版工具鏈，KP_material 比 kpc 新）
@@ -155,6 +158,20 @@ OTHER_BUILDS = [
                     (os.path.join(AA_ROOT, "webnpi"), "template.html")])],
         "steps": [(os.path.join(AA_ROOT, "webnpi"), "gen_matrix.py", [], True),
                   (os.path.join(AA_ROOT, "webnpi"), "build.py", [], True)],
+    },
+    {
+        # NPI status (Product MP x TTM Plan check)：build_mp_plan_check.py 讀
+        # Spec總表.xlsx + matrix_data.json + template + pptx lib -> mp_plan_check.html。
+        # gen_matrix.py 先跑以確保 matrix_data.json 與 Spec 同步。
+        "name": "NPI status",
+        "pairs": [((os.path.join(AA_ROOT, "webnpi"), "mp_plan_check.html"),
+                   [(os.path.join(AA_ROOT, "webnpi"), "Spec總表.xlsx"),
+                    (os.path.join(AA_ROOT, "webnpi"), "mktt.xlsx"),
+                    (os.path.join(AA_ROOT, "webnpi"), "matrix_data.json"),
+                    (os.path.join(AA_ROOT, "webnpi"), "mp_plan_check.template.html"),
+                    (os.path.join(AA_ROOT, "webnpi"), "pptxgen.bundle.js")])],
+        "steps": [(os.path.join(AA_ROOT, "webnpi"), "gen_matrix.py", [], True),
+                  (os.path.join(AA_ROOT, "webnpi"), "build_mp_plan_check.py", [], True)],
     },
     {
         "name": "KeyPart material",

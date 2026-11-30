@@ -5,8 +5,9 @@ rem    [1] rebuild ONLY the pages whose sources are newer than the HTML
 rem        (implemented inside sync_web.py; see the list below)
 rem    [2] sync sources into Tencentyyy
 rem    [3] push to GitHub -> EdgeOne auto-deploys (~15-20s)
-rem  NEW STEP 3: build_whitelist.py regenerates gate.js ALLOWED_EMAILS from portal\whitelist.xlsx.
-rem  whitelist.xlsx is a LOCAL source only - it is never deployed to the site.
+rem  NEW STEP 3: build_whitelist.py regenerates gate.js ALLOWED_EMAILS from portal\whitelist.xlsx
+rem  and NPI_STATUS_EMAILS from portal\whitelist_npi_status.xlsx (NPI status card only).
+rem  Both whitelist xlsx files are LOCAL sources only - they are never deployed to the site.
 rem
 rem  The per-page update_*.bat files still work, but they are no longer
 rem  required before running this file.

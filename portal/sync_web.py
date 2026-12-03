@@ -111,6 +111,9 @@ MP_STEPS = [
     (MP_FORM, "build_export_forms.py", [], True),
     (MP_FORM, "apply_kp_format.py", [], True),
     (MP_ME, "build_dashboard.py", [], True),
+    # 同步主線：把 form/KP_material_1 + ME_part/ME material_1 覆蓋到 1new 的來源夾。
+    # 原本只有 build_all_master.bat [3/3] 做這一步，導致一鍵部署時 1new 來源停留在舊檔。
+    (MP_ROOT, "sync_mp_sources.py", [], True),
     (MP_NEW, "merge_material.py", [], True),           # 預覽
     (MP_NEW, "merge_material.py", ["--apply"], True),  # 正式覆蓋（撞鎖會自行中止）
     (MP_NEW, "build_viewer.py", [], True),

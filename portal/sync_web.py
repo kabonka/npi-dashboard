@@ -25,6 +25,20 @@ BASE = os.path.dirname(os.path.abspath(__file__))   # NPI_vx\portal
 ROOT = os.path.dirname(BASE)                        # NPI_vx
 WEB_ROOT = os.environ.get("WEB_ROOT", os.path.abspath(os.path.join(ROOT, "..", "Tencentyyy")))
 
+# ---- NPI Material (materail prep) root ------------------------------------
+# 2026-12-18: the folder was moved to AI assistant\ME material_1\materail prep.
+# Auto-detect both layouts so the deploy works from either PC layout.
+def _first_dir(*cands):
+    for p in cands:
+        if os.path.isdir(p):
+            return os.path.abspath(p)
+    return os.path.abspath(cands[0])
+
+AA_ROOT = os.path.abspath(os.path.join(ROOT, ".."))   # ...\AI assistant
+MP_ROOT = _first_dir(os.path.join(AA_ROOT, "ME material_1", "materail prep"),
+                     os.path.join(AA_ROOT, "materail prep"))
+MP_REL = os.path.relpath(MP_ROOT, BASE).replace(os.sep, "/")  # relative to portal/
+
 GATE_SRC = os.path.join(BASE, "gate.js")
 HEAD_RE = re.compile(r'(<head[^>]*>)', re.IGNORECASE)
 GATE_REF_RE = re.compile(r'\r?\n?[ \t]*<script src="[^"]*gate\.js"></script>\r?\n?', re.IGNORECASE)
@@ -63,10 +77,10 @@ MAPPING = [
     ("../../certificate1/certificate/MSI_Weibu_认证档案.html",
      "cert_map_web/MSI_Weibu_认证档案.html"),
     # materail prep 3 deliverables + landing page (self-contained, data inlined)
-    ("../../materail prep/web/index.html",                  "material_prep_web/index.html"),
-    ("../../materail prep/web/KP公版比案表单_v3.html",       "material_prep_web/KP公版比案表单_v3.html"),
-    ("../../materail prep/web/ME_part_Dashboard.html",      "material_prep_web/ME_part_Dashboard.html"),
-    ("../../materail prep/web/material_prep_viewer.html",   "material_prep_web/material_prep_viewer.html"),
+    (MP_REL + "/web/index.html",                "material_prep_web/index.html"),
+    (MP_REL + "/web/KP公版比案表单_v3.html",     "material_prep_web/KP公版比案表单_v3.html"),
+    (MP_REL + "/web/ME_part_Dashboard.html",    "material_prep_web/ME_part_Dashboard.html"),
+    (MP_REL + "/web/material_prep_viewer.html", "material_prep_web/material_prep_viewer.html"),
 ]
 
 # webnpi_web/index.html 已改走標準 MAPPING，不再需要外部保留例外。
@@ -82,7 +96,6 @@ TEXT_EXT = (".html", ".js", ".css")
 # 目的：使用者只要跑「一键生成2.bat」一個動作，就會重建 + 同步 + 上傳。
 # 想跳過重建（例如只想重推）=> 加 --no-build；只看判斷不寫檔 => --dry-run
 # ===========================================================================
-MP_ROOT = os.path.abspath(os.path.join(ROOT, "..", "materail prep"))
 MP_FORM = os.path.join(MP_ROOT, "form")
 MP_ME = os.path.join(MP_ROOT, "ME_part")
 MP_NEW = os.path.join(MP_ROOT, "1new")
@@ -124,7 +137,6 @@ PRE_STEPS = [
     (ROOT, "sync_spec_master.py", [], False),
 ]
 
-AA_ROOT = os.path.abspath(os.path.join(ROOT, ".."))        # ...\AI assistant
 DESKTOP_DIR = os.path.dirname(AA_ROOT)                      # ...\Desktop
 
 # 其餘 6 組頁面：輸出 / 來源 / 重建步驟
